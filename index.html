@@ -1,9 +1,11 @@
+
+                    
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gratitude Journal - Complete App</title>
+    <title>Gratitude Journal - Advanced Version</title>
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -644,6 +646,82 @@
                 gap: 15px;
             }
         }
+
+        /* Advanced Features */
+        .xp-info {
+            background: rgba(33, 150, 243, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .xp-bonus {
+            color: #ff9800;
+            font-weight: bold;
+        }
+
+        .rescue-lesson {
+            background: linear-gradient(to right, #FF9800, #FF5722);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .rescue-lesson.active {
+            display: block;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .friend-streak {
+            background: rgba(156, 39, 176, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .friend-streak.active {
+            background: rgba(156, 39, 176, 0.2);
+            border: 2px solid #9c27b0;
+        }
+
+        .time-capsule {
+            background: rgba(103, 58, 183, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .time-capsule.active {
+            background: rgba(103, 58, 183, 0.2);
+            border: 2px solid #673ab7;
+        }
+
+        /* Plant growth */
+        .plant-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .plant {
+            font-size: 4rem;
+            transition: all 0.5s ease;
+        }
+
+        .plant.grow {
+            transform: scale(1.2);
+        }
     </style>
 </head>
 <body>
@@ -671,17 +749,51 @@
             
             <div class="stats-container">
                 <div class="stat-box">
-                    <div class="stat-value">7</div>
+                    <div class="stat-value" id="streakCount">7</div>
                     <div class="stat-label">Day Streak</div>
                 </div>
                 <div class="stat-box">
-                    <div class="stat-value">125</div>
+                    <div class="stat-value" id="totalXP">125</div>
                     <div class="stat-label">Total XP</div>
                 </div>
                 <div class="stat-box">
-                    <div class="stat-value">8</div>
+                    <div class="stat-value" id="medalCount">8</div>
                     <div class="stat-label">Medals</div>
                 </div>
+            </div>
+            
+            <!-- Plant Growth Display -->
+            <div class="plant-container">
+                <div class="plant" id="plant">🌱</div>
+                <p>Your gratitude plant is growing!</p>
+            </div>
+            
+            <!-- XP Bonus Info -->
+            <div class="xp-info">
+                <p>⏰ <span class="xp-bonus">Morning Boost</span> - Double XP for logging before 9:00 AM</p>
+                <p>🌙 <span class="xp-bonus">Wind-Down Bonus</span> - Double XP after 9:00 PM</p>
+            </div>
+            
+            <!-- Friend Streak -->
+            <div class="friend-streak" id="friendStreak">
+                <p><i class="fas fa-users"></i> Shared Streak with Friend: 15 days</p>
+            </div>
+            
+            <!-- Time Capsule -->
+            <div class="time-capsule" id="timeCapsule">
+                <p><i class="fas fa-history"></i> On This Day: "Today I felt grateful for my morning coffee"</p>
+            </div>
+            
+            <!-- On This Day Reminder -->
+            <button class="home-button" onclick="showTimeCapsule()">✨ View Time Capsule</button>
+            
+            <!-- Shuffle Button -->
+            <button class="home-button" onclick="showRandomEntry()">🎲 Positivity Jar</button>
+            
+            <!-- Rescue Lesson -->
+            <div class="rescue-lesson" id="rescueLesson">
+                <p>⏰ You're having a tough day! Take this 60-second Rescue Lesson</p>
+                <button class="home-button" onclick="startRescueLesson()">Start Rescue Lesson</button>
             </div>
             
             <!-- League System -->
@@ -716,57 +828,55 @@
             <div id="screen1" class="lesson-screen active">
                 <h3 class="prompt-text">Before we dive in, how are you feeling right now?</h3>
                 <div class="emoji-grid">
-                    <div class="emoji-option" onclick="selectEmoji('😄', 1)">😄 Great / Energized</div>
-                    <div class="emoji-option" onclick="selectEmoji('🙂', 1)">🙂 Good / Calm</div>
-                    <div class="emoji-option" onclick="selectEmoji('😐', 1)">😐 Okay / Neutral</div>
-                    <div class="emoji-option" onclick="selectEmoji('😔', 1)">😔 Down / Tired</div>
-                    <div class="emoji-option" onclick="selectEmoji('😤', 1)">😤 Stressed / Overwhelmed</div>
+                    <div class="emoji-option" onclick="selectEmoji('😄', 1)">😄</div>
+                    <div class="emoji-option" onclick="selectEmoji('🙂', 1)">🙂</div>
+                    <div class="emoji-option" onclick="selectEmoji('😐', 1)">😐</div>
+                    <div class="emoji-option" onclick="selectEmoji('😤', 1)">😤</div>
+                    <div class="emoji-option" onclick="selectEmoji('😔', 1)">😔</div>
                 </div>
+                
                 <div class="lesson-buttons">
-                    <button class="btn btn-prev" disabled>Previous</button>
-                    <button class="btn btn-next" onclick="nextScreen(2)">Next</button>
+                    <button class="btn btn-next" onclick="nextScreen(2)">Next →</button>
                 </div>
             </div>
             
-            <!-- Screen 2: Lesson Topic -->
+            <!-- Screen 2: Category Selection -->
             <div id="screen2" class="lesson-screen">
-                <h3 class="prompt-text">Today's Gratitude Focus:</h3>
+                <h3 class="prompt-text">What kind of gratitude are you exploring today?</h3>
                 <div class="category-grid">
-                    <div class="category-option" onclick="selectCategory('☀️', 2)">☀️ What makes you smile?</div>
-                    <div class="category-option" onclick="selectCategory('🍎', 2)">🍎 Simple pleasures</div>
-                    <div class="category-option" onclick="selectCategory('🌟', 2)">🌟 Kindness from others</div>
-                    <div class="category-option" onclick="selectCategory('🌿', 2)">🌿 Nature around you</div>
+                    <div class="category-option" onclick="selectCategory('☕', 2)">☕ Small Comfort</div>
+                    <div class="category-option" onclick="selectCategory('💛', 2)">💛 Someone Special</div>
+                    <div class="category-option" onclick="selectCategory('🏆', 2)">🏆 Personal Win</div>
+                    <div class="category-option" onclick="selectCategory('🌿', 2)">🌿 Nature & Surroundings</div>
                 </div>
+                
                 <div class="lesson-buttons">
-                    <button class="btn btn-prev" onclick="prevScreen(1)">Previous</button>
-                    <button class="btn btn-next" onclick="nextScreen(3)">Next</button>
+                    <button class="btn btn-prev" onclick="prevScreen(1)">← Back</button>
+                    <button class="btn btn-next" onclick="nextScreen(3)">Next →</button>
                 </div>
             </div>
             
-            <!-- Screen 3: Core Reflection -->
+            <!-- Screen 3: Reflection -->
             <div id="screen3" class="lesson-screen">
-                <h3 class="prompt-text" id="corePrompt">What are the 3 simple things you're grateful for today?</h3>
-                <div class="lesson-input">
-                    <textarea id="reflectionInput" placeholder="Write about your 3 simple things here..."></textarea>
-                    <div class="text-counter"><span id="charCount">0</span>/150 characters</div>
-                </div>
+                <h3 class="prompt-text">What made today special for you?</h3>
+                <textarea id="reflectionInput" placeholder="Write your reflection here..."></textarea>
+                <div class="text-counter"><span id="charCount">0</span>/500 characters</div>
+                
                 <div class="lesson-buttons">
-                    <button class="btn btn-prev" onclick="prevScreen(2)">Previous</button>
-                    <button class="btn btn-next" onclick="nextScreen(4)">Next</button>
+                    <button class="btn btn-prev" onclick="prevScreen(2)">← Back</button>
+                    <button class="btn btn-next" onclick="nextScreen(4)">Next →</button>
                 </div>
             </div>
             
-            <!-- Screen 4: Deeper Thinking -->
+            <!-- Screen 4: Deepen Your Gratitude -->
             <div id="screen4" class="lesson-screen">
-                <h3 class="prompt-text">Why does it matter?</h3>
-                <p>When you notice and appreciate these simple moments, you're training your brain to look for the good in everyday life.</p>
-                <div class="lesson-input">
-                    <textarea id="deepenInput" placeholder="How did this make you feel? What did you learn?"></textarea>
-                    <div class="text-counter"><span id="deepenCharCount">0</span>/150 characters</div>
-                </div>
+                <h3 class="prompt-text">Deepen your gratitude with these questions:</h3>
+                <textarea id="deepenInput" placeholder="How did this make you feel? What can you do to experience more of this?"></textarea>
+                <div class="text-counter"><span id="deepenCharCount">0</span>/500 characters</div>
+                
                 <div class="lesson-buttons">
-                    <button class="btn btn-prev" onclick="prevScreen(3)">Previous</button>
-                    <button class="btn btn-save" onclick="saveLesson()">Save & Continue</button>
+                    <button class="btn btn-prev" onclick="prevScreen(3)">← Back</button>
+                    <button class="btn btn-save" onclick="saveLesson()">Save Entry & Complete</button>
                 </div>
             </div>
         </div>
@@ -774,7 +884,7 @@
         <!-- Medals Screen -->
         <div id="medalsScreen" class="lesson-container">
             <h2>Your Gratitude Medals</h2>
-            <p>Keep going to earn more medals!</p>
+            <p>Unlock achievements as you continue your gratitude journey</p>
             
             <div class="medal-grid" id="medalGrid">
                 <!-- Medals will be added here -->
@@ -784,134 +894,104 @@
         <!-- Calendar Screen -->
         <div id="calendarScreen" class="calendar-container">
             <div class="calendar-header">
-                <h2>Monthly Calendar</h2>
+                <h2>Calendar View</h2>
                 <div class="calendar-nav">
                     <button onclick="changeMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+                    <span id="currentMonthYear">June 2023</span>
                     <button onclick="changeMonth(1)"><i class="fas fa-chevron-right"></i></button>
                 </div>
             </div>
             
             <div class="calendar-grid" id="calendarGrid">
-                <!-- Calendar will be added here -->
+                <!-- Calendar will be generated here -->
             </div>
         </div>
-
-        <!-- Celebration Banner -->
-        <div class="celebration-banner" id="celebrationBanner"></div>
     </div>
 
+    <!-- Celebration Banner -->
+    <div class="celebration-banner" id="celebrationBanner"></div>
+
     <script>
-        // User data
+        // User data storage
         let userData = {
-            entriesCount: 12,
+            entriesCount: 0,
             streakCount: 7,
             xp: 125,
-            dailyEntries: [
-                { id: 1, date: "4/1/2023", mood: "😄", category: "☕", reflection: "I'm grateful for my morning coffee and the sunshine.", deepen: "It made me feel energized." },
-                { id: 2, date: "4/2/2023", mood: "🙂", category: "💛", reflection: "My friend texted me a funny meme.", deepen: "It brightened my day." },
-                { id: 3, date: "4/3/2023", mood: "😐", category: "🌿", reflection: "I saw a beautiful flower in the park.", deepen: "It reminded me to slow down." }
-            ],
-            medals: [
-                { name: "First Sprout", earned: true },
-                { name: "Habit Builder", earned: true },
-                { name: "Monthly Mindset", earned: false }
-            ]
+            dailyEntries: [],
+            lastEntryDate: null,
+            friendStreak: 15,
+            timeCapsule: "Today I felt grateful for my morning coffee",
+            rescueLessonAvailable: false,
+            plantGrowth: 3
         };
 
-        // Lesson topics for random selection
-        const lessonTopics = [
-            { 
-                id: 1, 
-                title: "What makes you smile?", 
-                prompt: "What made you smile today? Share your joyful moments.",
-                icon: "☀️"
-            },
-            { 
-                id: 2, 
-                title: "Simple pleasures", 
-                prompt: "What are the small things that bring you joy?",
-                icon: "🍎"
-            },
-            { 
-                id: 3, 
-                title: "Kindness from others", 
-                prompt: "Who showed you kindness today? How did it make you feel?",
-                icon: "🌟"
-            },
-            { 
-                id: 4, 
-                title: "Nature around you", 
-                prompt: "What natural beauty caught your attention today?",
-                icon: "🌿"
-            },
-            { 
-                id: 5, 
-                title: "Your body's gifts", 
-                prompt: "What does your body help you do that you're grateful for?",
-                icon: "💪"
-            },
-            { 
-                id: 6, 
-                title: "A good meal", 
-                prompt: "What food made you feel happy or satisfied today?",
-                icon: "🍔"
-            }
-        ];
-
-        // League system
-        const leagues = [
-            { name: "Bronze League", xpMin: 0, xpMax: 50 },
-            { name: "Silver League", xpMin: 51, xpMax: 150 },
-            { name: "Gold League", xpMin: 151, xpMax: 300 }
-        ];
-
-        // Current lesson state
+        // Lesson variables
         let currentScreen = 1;
         let selectedMood = '';
         let selectedCategory = '';
         let reflectionText = '';
         let deepenText = '';
-        let currentLessonTopic = null;
+        let currentLessonTopic = '';
 
-        // Current month/year for calendar
+        // Calendar variables
         let currentMonth = new Date().getMonth();
         let currentYear = new Date().getFullYear();
 
+        // Lesson topics for variety
+        const lessonTopics = [
+            "What made you smile today?",
+            "Who made a difference in your day?",
+            "What small comfort brought you joy?",
+            "What did you appreciate about nature today?"
+        ];
+
         // Medals data
         const medals = [
-            { name: "First Sprout", icon: "🌱", description: "Complete your first gratitude entry.", category: "beginner", condition: () => userData.entriesCount > 0, progress: 0 },
-            { name: "Habit Builder", icon: "🛠️", description: "Keep a 7-day streak of journaling.", category: "beginner", condition: () => userData.streakCount >= 7, progress: 0 },
-            { name: "Monthly Mindset", icon: "📅", description: "Complete 30 entries in one month.", category: "beginner", condition: () => userData.entriesCount >= 30, progress: 0 },
-            { name: "Century of Thanks", icon: "💯", description: "Reach 100 total journaling days.", category: "milestone", condition: () => userData.streakCount >= 100, progress: 0 },
-            { name: "Phoenix Flame", icon: "🔥", description: "Use a 'Streak Freeze' to save a streak and bounce back the next day.", category: "milestone", condition: () => false, progress: 0 },
-            
-            { name: "Early Bird", icon: "🌅", description: "Log an entry before 8:00 AM five times to start the day with positivity.", category: "routine", condition: () => false, progress: 0 },
-            { name: "Night Owl", icon: "🌙", description: "Reflect on your day by logging an entry after 9:00 PM five times.", category: "routine", condition: () => false, progress: 0 },
-            { name: "Bookend Boss", icon: "⚔️", description: "Log both a morning intention and an evening reflection on the same day.", category: "routine", condition: () => false, progress: 0 },
-            { name: "Weekend Warrior", icon: "🏆", description: "Keep your journaling habit going across four consecutive weekends.", category: "routine", condition: () => false, progress: 0 },
-            
-            { name: "Deep Diver", icon: "🏊", description: "Write an entry with more than 150 words.", category: "reflection", condition: () => false, progress: 0 },
-            { name: "Storyteller", icon: "📖", description: "Attach a photo or voice note to an entry to capture a memory.", category: "reflection", condition: () => false, progress: 0 },
-            { name: "Prompt Explorer", icon: "🧭", description: "Complete 10 different guided writing prompts.", category: "reflection", condition: () => false, progress: 0 },
-            { name: "Time Traveler", icon: "🕰️", description: "Revisit and read an entry you wrote at least one month ago.", category: "reflection", condition: () => false, progress: 0 },
-            
-            { name: "Social Butterfly", icon: "🦋", description: "Express gratitude specifically for a friend, family member, or coworker 10 times.", category: "connection", condition: () => false, progress: 0 },
-            { name: "Little Things", icon: "✨", description: "Log gratitude for something small or everyday (like a good cup of coffee or sunny weather) 15 times.", category: "connection", condition: () => false, progress: 0 },
-            { name: "Silver Lining", icon: "🌈", description: "Use a 'Reframe' or 'Tough Day' prompt to find something positive on a hard day.", category: "connection", condition: () => false, progress: 0 },
-            { name: "Ripple Effect", icon: "💧", description: "Share a gratitude note or thank-you card directly with someone from the app.", category: "connection", condition: () => false, progress: 0 },
-            
-            { name: "Wordsmith", icon: "✍️", description: "Write a cumulative total of 5,000 words across all entries.", category: "league", condition: () => false, progress: 0 },
+            { name: "First Sprout", icon: "🌱", description: "Complete your first gratitude entry.", category: "completion", condition: () => userData.entriesCount >= 1, progress: 0 },
+            { name: "Habit Builder", icon: "🔁", description: "Maintain a 7-day streak.", category: "streak", condition: () => userData.streakCount >= 7, progress: 0 },
+            { name: "Monthly Mindset", icon: "📅", description: "Log 30 entries in a month.", category: "completion", condition: () => userData.entriesCount >= 30, progress: 0 },
+            { name: "Century of Thanks", icon: "💯", description: "Reach 100 total entries.", category: "completion", condition: () => userData.entriesCount >= 100, progress: 0 },
+            { name: "Weekend Warrior", icon: "🌅", description: "Complete 5 entries in one weekend.", category: "streak", condition: () => false, progress: 0 },
             { name: "Gratitude Guru", icon: "👑", description: "Reach the top tier of your weekly peer league.", category: "league", condition: () => false, progress: 0 },
-            { name: "Year in Review", icon: "📅", description: "Log 365 total entries (non-consecutive).", category: "league", condition: () => false, progress: 0 }
+            { name: "Year in Review", icon: "📅", description: "Log 365 total entries (non-consecutive).", category: "league", condition: () => false, progress: 0 },
+            { name: "Grace Day Master", icon: "🛡️", description: "Use a Grace Day to maintain your streak.", category: "special", condition: () => userData.streakCount >= 30, progress: 0 }
+        ];
+
+        // Leagues data
+        const leagues = [
+            { name: "Bronze League", xpMin: 0, xpMax: 100 },
+            { name: "Silver League", xpMin: 101, xpMax: 300 },
+            { name: "Gold League", xpMin: 301, xpMax: 1000 },
+            { name: "Platinum League", xpMin: 1001, xpMax: Infinity }
         ];
 
         // Initialize the app
         function initApp() {
+            // Load user data from localStorage
+            const savedData = localStorage.getItem('gratitudeUserData');
+            if (savedData) {
+                userData = JSON.parse(savedData);
+            } else {
+                // Initialize with sample data for new users
+                userData = {
+                    entriesCount: 0,
+                    streakCount: 0,
+                    xp: 0,
+                    dailyEntries: [],
+                    lastEntryDate: null,
+                    friendStreak: 0,
+                    timeCapsule: "Today I felt grateful for my morning coffee",
+                    rescueLessonAvailable: false,
+                    plantGrowth: 1
+                };
+            }
+            
             renderHome();
             setupEventListeners();
             renderMedals();
             renderCalendar();
             updateLeagueProgress();
+            updatePlantDisplay();
         }
 
         // Show a specific tab
@@ -941,6 +1021,14 @@
         function startLesson() {
             showTab('lessons');
             resetLesson();
+            
+            // Check if we should show rescue lesson
+            const mood = selectedMood;
+            if (mood === '😤' || mood === '😔') {
+                document.getElementById('rescueLesson').classList.add('active');
+            } else {
+                document.getElementById('rescueLesson').classList.remove('active');
+            }
         }
 
         // Reset lesson to first screen
@@ -1032,13 +1120,50 @@
         function saveLesson() {
             // Update user data with new entry
             userData.entriesCount += 1;
-            userData.streakCount = Math.min(100, userData.streakCount + 1);
             userData.xp += 15;
+            
+            // Get today's date for streak tracking
+            const today = new Date();
+            const todayString = `${today.getMonth() + 1}/${today.getDate()}/${today.getFullYear()}`;
+            
+            // Check if we have a last entry date
+            if (userData.lastEntryDate) {
+                // Parse the last entry date
+                const lastEntry = new Date(userData.lastEntryDate);
+                
+                // Check if today is consecutive to last entry
+                const oneDay = 24 * 60 * 60 * 1000; // hours*minutes*seconds*milliseconds
+                const diffDays = Math.round(Math.abs((today - lastEntry) / oneDay));
+                
+                if (diffDays === 1) {
+                    // Consecutive day - increment streak
+                    userData.streakCount += 1;
+                } else if (diffDays > 1) {
+                    // Non-consecutive day - reset streak
+                    userData.streakCount = 1;
+                }
+            } else {
+                // First entry - start a new streak
+                userData.streakCount = 1;
+            }
+            
+            // Update last entry date
+            userData.lastEntryDate = todayString;
+            
+            // Check for XP bonus (morning or evening)
+            const hour = today.getHours();
+            if (hour < 9) {
+                userData.xp += 15; // Morning boost
+                showCelebration("Morning Boost! +30 XP");
+            } else if (hour > 21) {
+                userData.xp += 15; // Wind-down bonus
+                showCelebration("Wind-Down Bonus! +30 XP");
+            }
             
             // Create new entry
             const newEntry = {
                 id: Date.now(),
-                date: new Date().toLocaleDateString(),
+                date: todayString,
                 mood: selectedMood || '🙂',
                 category: selectedCategory || '☕',
                 reflection: document.getElementById('reflectionInput').value,
@@ -1051,6 +1176,10 @@
             
             // Save to localStorage
             saveUserData();
+            
+            // Update plant growth
+            userData.plantGrowth += 1;
+            updatePlantDisplay();
             
             // Show celebration
             showCelebration("Gratitude Lesson Complete");
@@ -1094,8 +1223,25 @@
             localStorage.setItem('gratitudeUserData', JSON.stringify(userData));
         }
 
-        // Render home screen with entries
+        // Render home screen with entries and update stats
         function renderHome() {
+            // Update stats display
+            document.getElementById('streakCount').textContent = userData.streakCount;
+            document.getElementById('totalXP').textContent = userData.xp;
+            document.getElementById('medalCount').textContent = medals.filter(m => m.condition()).length;
+            
+            // Update friend streak display
+            if (userData.friendStreak > 0) {
+                document.getElementById('friendStreak').classList.add('active');
+            } else {
+                document.getElementById('friendStreak').classList.remove('active');
+            }
+            
+            // Update time capsule display
+            document.getElementById('timeCapsule').innerHTML = `
+                <p><i class="fas fa-history"></i> On This Day: "${userData.timeCapsule}"</p>
+            `;
+            
             const container = document.getElementById('entriesContainer');
             
             if (userData.dailyEntries.length === 0) {
@@ -1156,7 +1302,7 @@
                             progress = Math.min(100, (userData.entriesCount / 30) * 100);
                             break;
                         case "Century of Thanks":
-                            progress = Math.min(100, (userData.streakCount / 100) * 100);
+                            progress = Math.min(100, (userData.entriesCount / 100) * 100);
                             break;
                         default:
                             progress = 0;
@@ -1187,6 +1333,13 @@
         // Render calendar
         function renderCalendar() {
             const grid = document.getElementById('calendarGrid');
+            const monthYearElement = document.getElementById('currentMonthYear');
+            
+            // Update month/year display
+            const monthNames = ["January", "February", "March", "April", "May", "June",
+                               "July", "August", "September", "October", "November", "December"];
+            monthYearElement.textContent = `${monthNames[currentMonth]} ${currentYear}`;
+            
             grid.innerHTML = '';
             
             // Create day headers
@@ -1303,9 +1456,60 @@
             }
         }
 
+        // Show time capsule
+        function showTimeCapsule() {
+            alert("Time Capsule: " + userData.timeCapsule);
+        }
+
+        // Show random entry
+        function showRandomEntry() {
+            if (userData.dailyEntries.length === 0) {
+                alert("No entries yet!");
+                return;
+            }
+            
+            const randomIndex = Math.floor(Math.random() * userData.dailyEntries.length);
+            const randomEntry = userData.dailyEntries[randomIndex];
+            
+            alert(`Random Entry:\n${randomEntry.date}\n${randomEntry.reflection}`);
+        }
+
+        // Start rescue lesson
+        function startRescueLesson() {
+            // Show a quick 60-second lesson with pre-written affirmations
+            alert("Rescue Lesson: Take a deep breath and think about one thing you're grateful for today.");
+            
+            // Close the rescue lesson
+            document.getElementById('rescueLesson').classList.remove('active');
+            
+            // Add XP for completing rescue lesson
+            userData.xp += 5;
+            saveUserData();
+            renderHome();
+        }
+
+        // Update plant display based on growth
+        function updatePlantDisplay() {
+            const plant = document.getElementById('plant');
+            if (userData.plantGrowth < 2) {
+                plant.textContent = '🌱';
+            } else if (userData.plantGrowth < 4) {
+                plant.textContent = '🌿';
+            } else if (userData.plantGrowth < 6) {
+                plant.textContent = '🌳';
+            } else {
+                plant.textContent = '🌴';
+            }
+            
+            // Add animation
+            plant.classList.add('grow');
+            setTimeout(() => {
+                plant.classList.remove('grow');
+            }, 500);
+        }
+
         // Initialize the app when page loads
         window.onload = initApp;
     </script>
 </body>
 </html>
-                    
