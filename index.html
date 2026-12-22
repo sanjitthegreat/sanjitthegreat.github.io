@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gratitude Journal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            color: #2e7d32;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            padding: 30px 0;
+        }
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #1b5e20;
+            text-shadow: 0 0 15px rgba(76, 175, 80, 0.5);
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            font-size: 1.2rem;
+            color: #388e3c;
+            margin-bottom: 30px;
+        }
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50px;
+            padding: 5px;
+        }
+        .nav-tab {
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-align: center;
+            flex: 1;
+            margin: 0 5px;
+        }
+        .nav-tab.active {
+            background: linear-gradient(to right, #4CAF50, #8BC34A);
+            color: white;
+        }
+        /* Home Screen Styles */
+        .home-container {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(76, 175, 80, 0.2);
+            margin-bottom: 30px;
+        }
+        .home-button {
+            background: linear-gradient(to right, #4CAF50, #8BC34A);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        .home-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.6);
+        }
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            background: rgba(240, 255, 240, 0.7);
+            padding: 15px;
+            border-radius: 15px;
+        }
+        .stat-box {
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1b5e20;
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            color: #388e3c;
+        }
+        /* Lesson Styles */
+        .lesson-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(76, 175, 80, 0.2);
+            margin-bottom: 30px;
+        }
+        .lesson-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .progress-bar {
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, #4CAF50, #8BC34A);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        .lesson-screen {
+            display: none;
+        }
+        .lesson-screen.active {
+            display: block;
+        }
+        /* Visual question styles */
+        .visual-questions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .question-option {
+            background: rgba(76, 175, 80, 0.1);
+            border-radius: 15px;
+            padding: 20px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.5rem;
+            border: 3px solid transparent;
+        }
+        .question-option:hover {
+            background: rgba(76, 175, 80, 0.2);
+            transform: scale(1.05);
+        }
+        .question-option.selected {
+            border-color: #4CAF50;
+            background: rgba(76, 175, 80, 0.3);
+        }
+        /* Emojis */
+        .emoji-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .emoji-option {
+            background: rgba(76, 175, 80, 0.1);
+            border-radius: 15px;
+            padding: 15px 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 2rem;
+        }
+        .emoji-option:hover {
+            background: rgba(76, 175, 80, 0.2);
+            transform: scale(1.1);
+        }
+        .emoji-option.selected {
+            background: rgba(76, 175, 80, 0.3);
+            transform: scale(1.2);
+            border: 3px solid #4CAF50;
+        }
+        /* Category grid */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .category-option {
+            background: rgba(76, 175, 80, 0.1);
+            border-radius: 15px;
+            padding: 20px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.5rem;
+        }
+        .category-option:hover {
+            background: rgba(76, 175, 80, 0.2);
+            transform: scale(1.05);
+        }
+        .category-option.selected {
+            background: rgba(76, 175, 80, 0.3);
+            border: 3px solid #4CAF50;
+        }
+        /* Buttons */
+        .lesson-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        .btn {
+            padding: 12px 25px;
+            border-radius: 50px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+        .btn-prev {
+            background: #e0e0e0;
+            color: #333;
+        }
+        .btn-next {
+            background: linear-gradient(to right, #4CAF50, #8BC34A);
+            color: white;
+        }
+        .btn-save {
+            background: linear-gradient(to right, #2196F3, #0D47A1);
+            color: white;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        /* Medal Styles */
+        .medal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .medal-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.15);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(76, 175, 80, 0.2);
+        }
+        .medal-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        .medal-name {
+            color: #1b5e20;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        .medal-desc {
+            font-size: 0.85rem;
+            color: #388e3c;
+            margin-bottom: 10px;
+        }
+        /* Calendar Styles */
+        .calendar-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(76, 175, 80, 0.2);
+            margin-bottom: 30px;
+        }
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .calendar-nav {
+            display: flex;
+            gap: 10px;
+        }
+        .calendar-nav button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            text-align: center;
+        }
+        .calendar-day {
+            padding: 10px 0;
+            font-weight: bold;
+            color: #388e3c;
+        }
+        .calendar-date {
+            padding: 10px 0;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .calendar-date:hover {
+            background: rgba(76, 175, 80, 0.2);
+        }
+        .calendar-date.has-entry {
+            background: #4CAF50;
+            color: white;
+        }
+        .calendar-date.today {
+            border: 2px solid #4CAF50;
+            font-weight: bold;
+        }
+        /* Confetti styles */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: #ff0000;
+            z-index: 9999;
+        }
+        .celebration-banner {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #4CAF50, #8BC34A);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 50px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        .celebration-banner.show {
+            opacity: 1;
+        }
+        /* League Styles */
+        .league-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .league-title {
+            font-size: 1.8rem;
+            color: #1b5e20;
+            margin-bottom: 15px;
+        }
+        .league-progress {
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        .league-fill {
+            height: 100%;
+            background: linear-gradient(to right, #FFD700, #FFA500);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        .league-info {
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+        /* Entries Container */
+        .entries-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .entry-card {
+            background: rgba(76, 175, 80, 0.1);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 5px solid #4CAF50;
+        }
+        .entry-date {
+            font-weight: bold;
+            color: #1b5e20;
+        }
+        .entry-content {
+            margin-top: 10px;
+        }
+        /* Jar Styles */
+        .jar-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .jar-header {
+            font-size: 1.8rem;
+            color: #1b5e20;
+            margin-bottom: 15px;
+        }
+        .jar-display {
+            height: 200px;
+            background: rgba(76, 175, 80, 0.1);
+            border-radius: 15px;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+            border: 3px dashed #4CAF50;
+        }
+        .jar-fill {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: linear-gradient(to top, #8BC34A, #4CAF50);
+            transition: height 0.5s ease;
+        }
+        .jar-emoji {
+            font-size: 3rem;
+            margin: 20px 0;
+        }
+        .jar-count {
+            font-size: 1.2rem;
+            color: #388e3c;
+            margin-top: 10px;
+        }
+        /* Tips and Reminders */
+        .tips-container {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .tip {
+            margin: 10px 0;
+            padding: 10px;
+            background: rgba(76, 175, 80, 0.1);
+            border-radius: 10px;
+        }
+        /* Visual lesson styles */
+        .visual-lesson {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .visual-lesson h3 {
+            margin-bottom: 20px;
+            color: #1b5e20;
+        }
+        .visual-lesson img {
+            max-width: 80%;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin: 15px 0;
+        }
+        /* Streak and XP Styles */
+        .xp-indicator {
+            background: linear-gradient(to right, #FFD700, #FFA500);
+            color: #1b5e20;
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        /* Friend Streak */
+        .friend-streak {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .friend-streak h3 {
+            color: #1b5e20;
+        }
+        /* Time Capsule */
+        .time-capsule {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .capsule-content {
+            font-size: 1.2rem;
+            color: #1b5e20;
+            margin: 10px 0;
+        }
+        /* Rescue Lesson */
+        .rescue-lesson {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            border: 2px dashed #FF5722;
+        }
+        .rescue-lesson h3 {
+            color: #FF5722;
+        }
+        /* Plant Growth */
+        .plant-container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .plant-icon {
+            font-size: 3rem;
+            margin: 10px 0;
+        }
+        .plant-growth {
+            height: 15px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        .plant-fill {
+            height: 100%;
+            background: linear-gradient(to right, #4CAF50, #8BC34A);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        /* League Competition */
+        .league-competition {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .league-competition h3 {
+            color: #1b5e20;
+            margin-bottom: 15px;
+        }
+        .leaderboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .leaderboard-item {
+            background: rgba(76, 175, 80, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .leaderboard-item.top {
+            background: linear-gradient(to right, #FFD700, #FFA500);
+            color: white;
+            font-weight: bold;
+        }
+        .league-tier {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        .league-xp {
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Gratitude Journal</h1>
+            <p class="subtitle">Discover the Joy of Gratitude</p>
+        </header>
+        
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <div class="nav-tab active" onclick="showTab('home')">🏠 Home</div>
+            <div class="nav-tab" onclick="showTab('lessons')">📚 Lessons</div>
+            <div class="nav-tab" onclick="showTab('medals')">🏆 Medals</div>
+            <div class="nav-tab" onclick="showTab('calendar')">📅 Calendar</div>
+        </div>
+        
+        <!-- Home Screen -->
+        <div id="homeScreen" class="home-container">
+            <h2>Welcome Back!</h2>
+            <p>Continue your gratitude journey</p>
+
+            <div class="stats-container">
+                <div class="stat-box">
+                    <div class="stat-value" id="streakCount">0</div>
+                    <div class="stat-label">Day Streak</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="totalXP">0</div>
+                    <div class="stat-label">Total XP</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="medalCount">0</div>
+                    <div class="stat-label">Medals</div>
+                </div>
+            </div>
+
+            <!-- League System -->
+            <div class="league-container">
+                <h2 class="league-title">🏆 Gratitude League</h2>
+                <p>Complete entries to climb the league rankings!</p>
+                
+                <div class="league-progress">
+                    <div class="league-fill" id="leagueFill" style="width: 0%"></div>
+                </div>
+                
+                <div class="league-info">
+                    <p>Current League: <span id="currentLeague">Bronze</span></p>
+                    <p>Progress to next league: <span id="entriesCount">0</span>/5 entries</p>
+                    <p>XP needed for next promotion: <span id="xpNeeded">0</span> XP</p>
+                </div>
+            </div>
+
+            <!-- League Competition -->
+            <div class="league-competition">
+                <h3>🏆 League Competition</h3>
+                <p>See how you rank against other gratitude seekers!</p>
+                
+                <div class="leaderboard">
+                    <div class="leaderboard-item top">You - 0 XP</div>
+                    <div class="leaderboard-item">Alex - 98 XP</div>
+                    <div class="leaderboard-item">Sam - 87 XP</div>
+                    <div class="leaderboard-item">Taylor - 76 XP</div>
+                </div>
+                
+                <p>Your rank: <span id="userRank">1st</span> place</p>
+            </div>
+
+            <!-- Plant Growth -->
+            <div class="plant-container">
+                <h3>🌱 Your gratitude plant is growing!</h3>
+                <div class="plant-icon">🌿</div>
+                <div class="plant-growth">
+                    <div class="plant-fill" id="plantFill" style="width: 0%"></div>
+                </div>
+                <p>Keep logging to see your plant grow</p>
+            </div>
+
+            <!-- Jar -->
+            <div class="jar-container">
+                <h3 class="jar-header">🎲 Positivity Jar</h3>
+                <div class="jar-display">
+                    <div class="jar-fill" id="jarFill" style="height: 0%"></div>
+                </div>
+                <div class="jar-emoji">✨</div>
+                <div class="jar-count">0 entries in jar</div>
+            </div>
+
+            <!-- Tips -->
+            <div class="tips-container">
+                <div class="tip">⏰ Morning Boost - Double XP for logging before 9:00 AM</div>
+                <div class="tip">🌙 Wind-Down Bonus - Double XP after 9:00 PM</div>
+            </div>
+
+            <!-- Shared Streak -->
+            <div class="friend-streak">
+                <h3>👥 Shared Streak with Friend: 15 days</h3>
+                <p>You're on fire! Keep it up!</p>
+            </div>
+
+            <!-- On This Day -->
+            <div class="time-capsule">
+                <h3>✨ On This Day:</h3>
+                <p class="capsule-content">"Today I felt grateful for my morning coffee"</p>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="lesson-buttons">
+                <button class="home-button" onclick="startLesson()">✨ Start Today's Lesson</button>
+                <button class="home-button" onclick="showTimeCapsule()">🏆 View Medals</button>
+                <button class="home-button" onclick="showRandomMemory()">🎲 Positivity Jar</button>
+            </div>
+
+            <!-- Rescue Lesson -->
+            <div class="rescue-lesson">
+                <h3>⏰ You're having a tough day!</h3>
+                <p>Take this 60-second Rescue Lesson to help you find gratitude</p>
+                <button class="home-button" onclick="startRescueLesson()">Start Rescue Lesson</button>
+            </div>
+
+            <!-- Past Entries -->
+            <div class="entries-container">
+                <h3>Past Journal Entries</h3>
+                <div id="pastEntriesList">
+                    <div class="entry-card">
+                        <div class="entry-date">June 1, 2023</div>
+                        <div class="entry-content">Today I felt grateful for my morning coffee</div>
+                    </div>
+                    <div class="entry-card">
+                        <div class="entry-date">June 2, 2023</div>
+                        <div class="entry-content">I appreciated the kindness of a stranger today</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Lessons Screen -->
+        <div id="lessonsScreen" class="lesson-container" style="display: none;">
+            <h2 class="lesson-header">Guided Gratitude Lesson</h2>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            
+            <!-- Screen 1: Mood Selection -->
+            <div id="lessonScreen1" class="lesson-screen active">
+                <h3>Before we dive in, how are you feeling right now?</h3>
+                
+                <div class="emoji-grid">
+                    <div class="emoji-option" onclick="selectEmoji('😄', 1)">😄</div>
+                    <div class="emoji-option" onclick="selectEmoji('🙂', 1)">🙂</div>
+                    <div class="emoji-option" onclick="selectEmoji('😐', 1)">😐</div>
+                    <div class="emoji-option" onclick="selectEmoji('😤', 1)">😤</div>
+                    <div class="emoji-option" onclick="selectEmoji('😔', 1)">😔</div>
+                </div>
+                
+                <div class="lesson-buttons">
+                    <button class="btn btn-prev" onclick="prevScreen(1)">← Back</button>
+                    <button class="btn btn-next" onclick="nextScreen(2)">Next →</button>
+                </div>
+            </div>
+            
+            <!-- Screen 2: Category Selection -->
+            <div id="lessonScreen2" class="lesson-screen">
+                <h3>What kind of gratitude are you exploring today?</h3>
+                
+                <div class="category-grid">
+                    <div class="category-option" onclick="selectCategory('☕ Small Comfort', 2)">☕ Small Comfort</div>
+                    <div class="category-option" onclick="selectCategory('💛 Someone Special', 2)">💛 Someone Special</div>
+                    <div class="category-option" onclick="selectCategory('🏆 Personal Win', 2)">🏆 Personal Win</div>
+                    <div class="category-option" onclick="selectCategory('🌿 Nature & Surroundings', 2)">🌿 Nature & Surroundings</div>
+                </div>
+                
+                <div class="lesson-buttons">
+                    <button class="btn btn-prev" onclick="prevScreen(2)">← Back</button>
+                    <button class="btn btn-next" onclick="nextScreen(3)">Next →</button>
+                </div>
+            </div>
+            
+            <!-- Screen 3: Reflection -->
+            <div id="lessonScreen3" class="lesson-screen">
+                <h3>What made today special for you?</h3>
+                
+                <textarea id="reflectionInput" placeholder="Write your reflection here..." rows="5" style="width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #ddd;"></textarea>
+                
+                <div class="lesson-buttons">
+                    <button class="btn btn-prev" onclick="prevScreen(3)">← Back</button>
+                    <button class="btn btn-next" onclick="nextScreen(4)">Next →</button>
+                </div>
+            </div>
+            
+            <!-- Screen 4: Deepen Gratitude -->
+            <div id="lessonScreen4" class="lesson-screen">
+                <h3>Deepen your gratitude with these questions:</h3>
+                
+                <div class="visual-questions">
+                    <div class="question-option" onclick="selectVisualQuestion('What made me smile today?', 4)">😊</div>
+                    <div class="question-option" onclick="selectVisualQuestion('Who helped me today?', 4)">🤝</div>
+                    <div class="question-option" onclick="selectVisualQuestion('What did I learn today?', 4)">📚</div>
+                    <div class="question-option" onclick="selectVisualQuestion('What am I grateful for in my life?', 4)">🙏</div>
+                </div>
+                
+                <div class="lesson-buttons">
+                    <button class="btn btn-prev" onclick="prevScreen(4)">← Back</button>
+                    <button class="btn btn-next" onclick="nextScreen(5)">Next →</button>
+                </div>
+            </div>
+            
+            <!-- Screen 5: Visualization -->
+            <div id="lessonScreen5" class="lesson-screen">
+                <h3>Visualize your gratitude:</h3>
+                
+                <div class="emoji-grid">
+                    <div class="emoji-option" onclick="selectFeeling('😊', 5)">😊</div>
+                    <div class="emoji-option" onclick="selectFeeling('❤️', 5)">❤️</div>
+                    <div class="emoji-option" onclick="selectFeeling('🌟', 5)">🌟</div>
+                    <div class="emoji-option" onclick="selectFeeling('🎉', 5)">🎉</div>
+                </div>
+                
+                <div class="lesson-buttons">
+                    <button class="btn btn-prev" onclick="prevScreen(5)">← Back</button>
+                    <button class="btn btn-next" onclick="nextScreen(6)">Next →</button>
+                </div>
+            </div>
+            
+            <!-- Screen 6: Pattern Recognition -->
+            <div id="lessonScreen6" class="lesson-screen">
+                <h3>Notice patterns in your gratitude:</h3>
+                
+                <div class="visual-questions">
+                    <div class="question-option" onclick="selectPattern('I feel grateful when...', 6)">🕒</div>
+                    <div class="question-option" onclick="selectPattern('I am most grateful for...', 6)">✨</div>
+                    <div class="question-option" onclick="selectPattern('My gratitude grows when...', 6)">🌱</div>
+                    <div class="question-option" onclick="selectPattern('I appreciate things that...', 6)">💡</div>
+                </div>
+                
+                <div class="lesson-buttons">
+                    <button class="btn btn-prev" onclick="prevScreen(6)">← Back</button>
+                    <button class="btn btn-next" onclick="nextScreen(7)">Next →</button>
+                </div>
+            </div>
+            
+            <!-- Screen 7: Visualization -->
+            <div id="lessonScreen7" class="lesson-screen">
+                <h3>Visualize your gratitude:</h3>
+                
+                <div class="emoji-grid">
+                    <div class="emoji-option" onclick="selectVisualization('A warm cup of coffee', 7)">☕</div>
+                    <div class="emoji-option" onclick="selectVisualization('A friend\'s smile', 7)">😊</div>
+                    <div class="emoji-option" onclick="selectVisualization('The sunshine', 7)">☀️</div>
+                    <div class="emoji-option" onclick="selectVisualization('A good book', 7)">📚</div>
+                </div>
+                
+                <div class="lesson-buttons">
+                    <button class="btn btn-prev" onclick="prevScreen(7)">← Back</button>
+                    <button class="btn btn-save" onclick="saveLesson()">Save Entry & Complete</button>
+                </div>
+            </div>
+            
+            <!-- Rescue Lesson Screen -->
+            <div id="rescueLessonScreen" class="lesson-screen">
+                <h3>🌙 Rescue Lesson</h3>
+                <p>Take a moment to find something positive during tough times.</p>
+                
+                <div class="visual-lesson">
+                    <h3>Find One Positive Thing Today</h3>
+                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Nature">
+                    <p>Even on difficult days, there are moments of joy and gratitude waiting to be discovered.</p>
+                </div>
+                
+                <textarea id="rescueReflectionInput" placeholder="What positive thing did you find today?" rows="4" style="width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #ddd;"></textarea>
+                
+                <div class="lesson-buttons">
+                    <button class="btn btn-prev" onclick="prevScreen(8)">← Back</button>
+                    <button class="btn btn-save" onclick="saveRescueLesson()">Complete Rescue Lesson</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Medals Screen -->
+        <div id="medalsScreen" class="home-container" style="display: none;">
+            <h2>Your Gratitude Medals</h2>
+            <p>Unlock achievements as you continue your gratitude journey</p>
+            
+            <div class="medal-grid" id="medalGrid">
+                <!-- Medals will be populated here -->
+            </div>
+        </div>
+        
+        <!-- Calendar Screen -->
+        <div id="calendarScreen" class="home-container" style="display: none;">
+            <h2>Calendar View</h2>
+            <p>Track your gratitude journey over time</p>
+            
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <h3 id="currentMonthYear">June 2023</h3>
+                    <div class="calendar-nav">
+                        <button onclick="changeMonth(-1)">←</button>
+                        <button onclick="changeMonth(1)">→</button>
+                    </div>
+                </div>
+                
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Calendar will be populated here -->
+                </div>
+            </div>
+            
+            <div class="tips-container">
+                <div class="tip">💡 Tip: Try to make gratitude a daily habit</div>
+                <div class="tip">🎯 Goal: 30 days of consistent entries</div>
+            </div>
+        </div>
+        
+        <!-- Celebration Banner -->
+        <div id="celebrationBanner" class="celebration-banner"></div>
+    </div>
+
+    <script>
+        // Initialize user data with zero XP for league competition
+        const userData = {
+            streakCount: 0,
+            xp: 0, // Reset to zero for new start [1]
+            entriesCount: 0,
+            medalsEarned: [],
+            dailyEntries: [],
+            rescueLessonsTaken: 0,
+            currentMood: "",
+            currentCategory: "",
+            visualAnswers: [],
+            leagueTier: "Bronze", // Start at lowest tier
+            leagueXP: 0
+        };
+
+        // League tiers with XP requirements starting from zero
+        const leagueTiers = [
+            { name: "Bronze", xpRequired: 0, color: "#CD7F32", description: "Beginner gratitude seeker" },
+            { name: "Silver", xpRequired: 100, color: "#C0C0C0", description: "Intermediate gratitude explorer" },
+            { name: "Gold", xpRequired: 300, color: "#FFD700", description: "Advanced gratitude practitioner" },
+            { name: "Platinum", xpRequired: 700, color: "#E5E4E2", description: "Gratitude master" },
+            { name: "Ruby", xpRequired: 1200, color: "#E0115F", description: "Gratitude champion" },
+            { name: "Sapphire", xpRequired: 2000, color: "#0F52BA", description: "Gratitude expert" },
+            { name: "Diamond", xpRequired: 2500, color: "#B9F2FF", description: "Gratitude champion" },
+            { name: "Emerald", xpRequired: 4000, color: "#50C878", description: "Gratitude enlightenment" }
+        ];
+
+        // Medal definitions with all 16 medals
+        const medals = [
+            {
+                name: "First Entry",
+                icon: "📝",
+                description: "Complete your first gratitude entry"
+            },
+            {
+                name: "Streak Starter",
+                icon: "🔥",
+                description: "Maintain a 3-day streak"
+            },
+            {
+                name: "Gratitude Explorer",
+                icon: "🧭",
+                description: "Explore 5 different gratitude categories"
+            },
+            {
+                name: "Pattern Seeker",
+                icon: "🔍",
+                description: "Notice gratitude patterns in your life"
+            },
+            {
+                name: "Journal Journey",
+                icon: "📖",
+                description: "Complete 10 entries"
+            },
+            {
+                name: "Gratitude Guru",
+                icon: "🎓",
+                description: "Complete 20 entries"
+            },
+            {
+                name: "Celebration King",
+                icon: "🎉",
+                description: "Celebrate 5 special moments"
+            },
+            {
+                name: "Mindful Moments",
+                icon: "🧘",
+                description: "Practice gratitude during tough times"
+            },
+            {
+                name: "Connection Maker",
+                icon: "🤝",
+                description: "Express gratitude to others"
+            },
+            {
+                name: "Growth Journey",
+                icon: "🌱",
+                description: "Complete 15 entries"
+            },
+            {
+                name: "Positive Vibes",
+                icon: "✨",
+                description: "Maintain positive streak for a week"
+            },
+            {
+                name: "Journal Keeper",
+                icon: "📔",
+                description: "Keep journal for 30 days"
+            },
+            {
+                name: "Gratitude Champion",
+                icon: "🏆",
+                description: "Reach 100 XP points"
+            },
+            {
+                name: "Pattern Master",
+                icon: "🎯",
+                description: "Identify 5 gratitude patterns"
+            },
+            {
+                name: "Gratitude Hero",
+                icon: "🦸",
+                description: "Complete 25 entries"
+            },
+            {
+                name: "Mindful Master",
+                icon: "🧘‍♀️",
+                description: "Practice mindfulness for 30 days"
+            }
+        ];
+
+        // Time capsule entries
+        const timeCapsuleEntries = [
+            "Today I felt grateful for my morning coffee",
+            "I appreciated the kindness of a stranger today",
+            "My family made me laugh today",
+            "I'm thankful for the beautiful weather"
+        ];
+
+        // Initialize app
+        function initApp() {
+            renderHome();
+            renderMedals();
+            renderCalendar();
+        }
+
+        // Show specific tab
+        function showTab(tabName) {
+            // Hide all containers
+            document.getElementById('homeScreen').style.display = 'none';
+            document.getElementById('lessonsScreen').style.display = 'none';
+            document.getElementById('medalsScreen').style.display = 'none';
+            document.getElementById('calendarScreen').style.display = 'none';
+
+            // Show selected container
+            document.getElementById(tabName + 'Screen').style.display = 'block';
+
+            // Update active tab
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Lesson navigation functions
+        function nextScreen(screenNumber) {
+            // Hide all screens
+            document.querySelectorAll('.lesson-screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            
+            // Show the next screen
+            if (screenNumber === 8) {
+                // This would be the rescue lesson screen
+                document.getElementById('rescueLessonScreen').classList.add('active');
+            } else {
+                document.getElementById('lessonScreen' + screenNumber).classList.add('active');
+            }
+            
+            // Update progress bar
+            const progress = ((screenNumber - 1) / 7) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function prevScreen(screenNumber) {
+            // Hide all screens
+            document.querySelectorAll('.lesson-screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            
+            // Show the previous screen
+            if (screenNumber === 1) {
+                // Go back to home
+                showTab('home');
+                return;
+            }
+            
+            document.getElementById('lessonScreen' + (screenNumber - 1)).classList.add('active');
+            
+            // Update progress bar
+            const progress = ((screenNumber - 2) / 7) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        // Save lesson function
+        function saveLesson() {
+            // Get the values from selections
+            const mood = userData.currentMood || "😄";
+            const category = userData.currentCategory || "☕ Small Comfort";
+            
+            // Simple validation
+            if (userData.visualAnswers.length === 0) {
+                alert("Please select your answers");
+                return;
+            }
+            
+            // Create a new entry
+            const newEntry = {
+                date: new Date().toLocaleDateString(),
+                mood: mood,
+                category: category,
+                reflection: document.getElementById('reflectionInput').value || "No reflection provided",
+                deepen: userData.visualAnswers.join(", "),
+                type: "visual"
+            };
+            
+            // Add to user data (simplified)
+            userData.entriesCount++;
+            userData.xp += 25; // Award XP for completing entry
+            userData.streakCount++; // Increase streak
+            
+            // Add to daily entries array
+            userData.dailyEntries.push(newEntry);
+            
+            // Check if we've reached a new league tier
+            checkLeagueTier();
+            
+            // Show celebration effect
+            const banner = document.getElementById('celebrationBanner');
+            banner.textContent = "Entry Saved! +25 XP";
+            banner.classList.add('show');
+            
+            setTimeout(() => {
+                banner.classList.remove('show');
+            }, 2000);
+            
+            // Reset lesson
+            resetLesson();
+            
+            // Update UI
+            renderHome();
+        }
+
+        // Save rescue lesson function
+        function saveRescueLesson() {
+            // Create a new entry
+            const newEntry = {
+                date: new Date().toLocaleDateString(),
+                mood: userData.currentMood || "🙂",
+                category: "🌙 Rescue Lesson",
+                reflection: document.getElementById('rescueReflectionInput').value || "Focused on positive moments during tough time",
+                type: "rescue"
+            };
+            
+            // Add to user data (simplified)
+            userData.entriesCount++;
+            userData.xp += 30; // Award XP for rescue lesson
+            userData.streakCount++; // Increase streak
+            
+            // Add to daily entries array
+            userData.dailyEntries.push(newEntry);
+            userData.rescueLessonsTaken++;
+            
+            // Check if we've reached a new league tier
+            checkLeagueTier();
+            
+            // Show celebration effect
+            const banner = document.getElementById('celebrationBanner');
+            banner.textContent = "Rescue Lesson Complete! +30 XP";
+            banner.classList.add('show');
+            
+            setTimeout(() => {
+                banner.classList.remove('show');
+            }, 2000);
+            
+            // Reset lesson
+            resetLesson();
+            
+            // Update UI
+            renderHome();
+        }
+
+        // Check league tier based on XP
+        function checkLeagueTier() {
+            let currentTier = 0;
+            
+            // Find the highest tier that the user qualifies for
+            for (let i = leagueTiers.length - 1; i >= 0; i--) {
+                if (userData.xp >= leagueTiers[i].xpRequired) {
+                    currentTier = i;
+                    break;
+                }
+            }
+            
+            userData.leagueTier = leagueTiers[currentTier].name;
+            userData.leagueXP = userData.xp;
+        }
+
+        // Reset lesson
+        function resetLesson() {
+            // Reset selections
+            userData.currentMood = "";
+            userData.currentCategory = "";
+            userData.visualAnswers = [];
+            
+            // Go back to first screen
+            nextScreen(1);
+            
+            // Reset progress bar
+            document.getElementById('progressFill').style.width = '0%';
+        }
+
+        // Start lesson function
+        function startLesson() {
+            showTab('lessons');
+            resetLesson();
+        }
+
+        // Start rescue lesson
+        function startRescueLesson() {
+            // Check if user selected difficult mood
+            const selectedMood = userData.currentMood;
+            if (selectedMood === "😤" || selectedMood === "😔") {
+                showTab('lessons');
+                document.querySelectorAll('.lesson-screen').forEach(screen => {
+                    screen.classList.remove('active');
+                });
+                document.getElementById('rescueLessonScreen').classList.add('active');
+                return;
+            }
+            
+            // If not, proceed with regular lesson
+            showTab('lessons');
+            resetLesson();
+        }
+
+        // Show time capsule
+        function showTimeCapsule() {
+            const randomIndex = Math.floor(Math.random() * timeCapsuleEntries.length);
+            alert("Time Capsule: " + timeCapsuleEntries[randomIndex]);
+        }
+
+        // Show random memory from jar
+        function showRandomMemory() {
+            const memories = [
+                "A warm cup of coffee this morning",
+                "A friend's encouraging words",
+                "Beautiful sunset I witnessed",
+                "A small act of kindness",
+                "A moment of pure joy"
+            ];
+            
+            const randomIndex = Math.floor(Math.random() * memories.length);
+            alert("Random Memory: " + memories[randomIndex]);
+        }
+
+        // Select emoji for lesson
+        function selectEmoji(emoji, screen) {
+            userData.currentMood = emoji;
+            console.log("Selected mood:", emoji);
+            
+            // Update UI to show selection
+            document.querySelectorAll('.emoji-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            event.target.classList.add('selected');
+        }
+
+        // Select category for lesson
+        function selectCategory(category, screen) {
+            userData.currentCategory = category;
+            console.log("Selected category:", category);
+            
+            // Update UI to show selection
+            document.querySelectorAll('.category-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            event.target.classList.add('selected');
+        }
+
+        // Select visual question
+        function selectVisualQuestion(answer, screen) {
+            // Add answer to array
+            userData.visualAnswers.push(answer);
+            
+            // Update UI to show selection
+            document.querySelectorAll('.question-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            event.target.classList.add('selected');
+        }
+
+        // Select feeling
+        function selectFeeling(feeling, screen) {
+            userData.visualAnswers.push(feeling);
+            document.querySelectorAll('.emoji-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            event.target.classList.add('selected');
+        }
+
+        // Select pattern
+        function selectPattern(pattern, screen) {
+            userData.visualAnswers.push(pattern);
+            document.querySelectorAll('.question-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            event.target.classList.add('selected');
+        }
+
+        // Select visualization
+        function selectVisualization(visual, screen) {
+            userData.visualAnswers.push(visual);
+            document.querySelectorAll('.emoji-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            event.target.classList.add('selected');
+        }
+
+        // Change month for calendar
+        function changeMonth(direction) {
+            console.log("Changing month by", direction);
+            // In a real app, this would update the calendar view
+        }
+
+        // Render medals with all 16 medals
+        function renderMedals() {
+            const grid = document.getElementById('medalGrid');
+            grid.innerHTML = '';
+
+            medals.forEach(medal => {
+                // Create medal card
+                const medalCard = document.createElement('div');
+                medalCard.className = 'medal-card';
+                
+                medalCard.innerHTML = `
+                    <div class="medal-icon">${medal.icon}</div>
+                    <div class="medal-name">${medal.name}</div>
+                    <div class="medal-desc">${medal.description}</div>
+                `;
+                
+                grid.appendChild(medalCard);
+            });
+        }
+
+        // Render calendar with accurate dates
+        function renderCalendar() {
+            const monthNames = ["January", "February", "March", "April", "May", "June",
+                               "July", "August", "September", "October", "November", "December"];
+            
+            const now = new Date();
+            const currentMonth = now.getMonth();
+            const currentYear = now.getFullYear();
+            
+            document.getElementById('currentMonthYear').textContent = monthNames[currentMonth] + " " + currentYear;
+            
+            // Create calendar grid
+            const calendarGrid = document.getElementById('calendarGrid');
+            calendarGrid.innerHTML = '';
+            
+            // Add day headers
+            const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            days.forEach(day => {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                dayElement.textContent = day;
+                calendarGrid.appendChild(dayElement);
+            });
+            
+            // Add empty cells for start of month
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            for (let i = 0; i < firstDay; i++) {
+                const emptyCell = document.createElement('div');
+                calendarGrid.appendChild(emptyCell);
+            }
+            
+            // Add days of month
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateElement = document.createElement('div');
+                dateElement.className = 'calendar-date';
+                dateElement.textContent = day;
+                
+                // Mark today
+                if (day === now.getDate() && currentMonth === now.getMonth() && currentYear === now.getFullYear()) {
+                    dateElement.classList.add('today');
+                }
+                
+                calendarGrid.appendChild(dateElement);
+            }
+        }
+
+        // Render home screen with entries
+        function renderHome() {
+            document.getElementById('streakCount').textContent = userData.streakCount;
+            document.getElementById('totalXP').textContent = userData.xp;
+            document.getElementById('medalCount').textContent = userData.medalsEarned.length;
+            document.getElementById('entriesCount').textContent = userData.entriesCount;
+            
+            // Update league progress
+            const leagueFill = document.getElementById('leagueFill');
+            const currentTierIndex = leagueTiers.findIndex(tier => tier.name === userData.leagueTier);
+            let xpNeeded = 0;
+            
+            if (currentTierIndex < leagueTiers.length - 1) {
+                xpNeeded = leagueTiers[currentTierIndex + 1].xpRequired - userData.xp;
+            } else {
+                xpNeeded = 0;
+            }
+            
+            document.getElementById('xpNeeded').textContent = xpNeeded;
+            document.getElementById('currentLeague').textContent = userData.leagueTier;
+            
+            // Calculate progress percentage
+            if (currentTierIndex < leagueTiers.length - 1) {
+                const currentTier = leagueTiers[currentTierIndex];
+                const nextTier = leagueTiers[currentTierIndex + 1];
+                const progress = ((userData.xp - currentTier.xpRequired) / (nextTier.xpRequired - currentTier.xpRequired)) * 100;
+                leagueFill.style.width = Math.min(100, progress) + '%';
+            } else {
+                // At highest tier
+                leagueFill.style.width = '100%';
+            }
+            
+            // Update jar fill
+            const jarFill = document.getElementById('jarFill');
+            const jarPercentage = Math.min(100, userData.entriesCount * 8);
+            jarFill.style.height = jarPercentage + '%';
+            
+            // Update plant growth
+            const plantFill = document.getElementById('plantFill');
+            const plantPercentage = Math.min(100, userData.entriesCount * 10);
+            plantFill.style.width = plantPercentage + '%';
+        }
+
+        // Initialize the app when page loads
+        window.onload = initApp;
+    </script>
+</body>
+</html>
